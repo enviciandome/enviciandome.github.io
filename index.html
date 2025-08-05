@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>La notificación del amor</title>
+
+  <style>
+    body {
+      background-image: url('https://files.catbox.moe/myj1j0.jpg');
+      background-size: cover;
+      background-position: center;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .card, .cat-card {
+      width: 360px;
+      background: white;
+      border: 3px solid #fdb5c3;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(255, 192, 203, 0.4);
+      text-align: center;
+      position: absolute;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .visible {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    .header-bar {
+      width: 100%;
+      height: 28px;
+      background: #ffd5e5;
+      border-radius: 10px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 0 10px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+    }
+
+    .header-bar span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #000;
+      margin-right: 6px;
+    }
+
+    h2 {
+      color: #e25587;
+      font-size: 18px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .highlight {
+      color: #e25587;
+      font-weight: 600;
+    }
+
+    .ok-button, .buttons button {
+      margin-top: 15px;
+      padding: 6px 20px;
+      background-color: #fdf1f6;
+      border: 2px solid #d48ba5;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    img {
+      width: 100px;
+      margin: 15px 0;
+    }
+
+    .footer {
+      font-size: 12px;
+      margin-top: 15px;
+      color: #c68ea4;
+    }
+
+    .heart-line {
+      font-size: 12px;
+      color: #fdb5c3;
+      margin: 15px 0;
+    }
+
+    #reminderCard h2,
+    #reminderCard p {
+      text-align: left;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 18px;
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.8;
+      animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(30px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio -->
+  <audio id="loveAudio" preload="auto">
+    <source src="https://media.vocaroo.com/mp3/19SHz91TgyZV" type="audio/mpeg">
+  </audio>
+
+  <div class="cat-card visible" id="catCard">
+    <div class="header-bar">
+      <span></span><span></span><span></span>
+    </div>
+    <h2>HOLA TATI</h2>
+    <img src="https://i.imgur.com/RuM1QA6.png" alt="Cute Cat">
+    <p>No <span class="highlight">OLVIDES</span> que te amo mucho ¿ok?</p>
+    <button class="ok-button" onclick="showReminder()">OK</button>
+    <div class="footer">( Made by Joel )</div>
+  </div>
+
+  <div class="card" id="reminderCard">
+    <div class="header-bar">
+      <span></span><span></span><span></span>
+    </div>
+    <h2>También recuerda que...</h2>
+    <p>
+      Desde que llegaste a mi vida, todo cambió. No fue solo una emoción pasajera, fue esa 
+      sensación profunda de que alguien por fin me entendía, me acompañaba y me hacía sentir
+      en casa. Estás en cada pensamiento, en cada sonrisa mía, incluso en los silencios que
+      compartimos. Eres esa paz que no sabía que necesitaba. Contigo aprendí que amar no
+      siempre es perfecto, pero sí real. Aprendí que estar juntos significa apoyarnos incluso 
+      en los días grises, reírnos cuando todo parece complicado y celebrar cada momento, por
+      pequeño que sea. Eres mi alegría, mi refugio, mi todo, aunque ahora no este conmigo, te sigo amando con
+      todo mi corazón.
+    </p>
+    <p>
+      Gracias por existir, por ser tú.
+      Esta carta es solo un pequeño intento de poner en palabras 
+      algo que no cabe en ningún papel: no se compara a todo lo que siento por ti.
+    </p>
+    Carta hecha con todo mi amor, mi niña.
+    <div class="heart-line">❤</div>
+    <div class="buttons">
+      <button onclick="showCat()">Regresar</button>
+    </div>
+    <div class="footer">( Made by Joel )</div>
+  </div>
+
+  <!-- Partículas -->
+  <script>
+    const symbols = ['❄️', '💖', '💕', '💘', '💝'];
+
+    function createParticle() {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      particle.style.left = Math.random() * window.innerWidth + 'px';
+      particle.style.top = window.innerHeight + 'px';
+      particle.style.fontSize = Math.random() * 20 + 10 + 'px';
+      document.body.appendChild(particle);
+
+      setTimeout(() => {
+        particle.remove();
+      }, 8000);
+    }
+
+    setInterval(createParticle, 300);
+  </script>
+
+  <!-- Funcionalidad -->
+  <script>
+    function showReminder() {
+      document.getElementById("catCard").classList.remove("visible");
+      document.getElementById("reminderCard").classList.add("visible");
+      document.getElementById("loveAudio").play();
+    }
+
+    function showCat() {
+      document.getElementById("reminderCard").classList.remove("visible");
+      document.getElementById("catCard").classList.add("visible");
+    }
+  </script>
+
+</body>
+</html>
